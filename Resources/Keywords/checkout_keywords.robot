@@ -60,7 +60,7 @@ Verify Midtrans Payment Page Is Visible
     Wait Until Element Is Visible    ${SNAP_MODAL}
     ...    timeout=${LONG_WAIT}
     ...    error= Popup Snap Midtrans tidak muncul!
-    Log    Verifikasi 1 LULUS: iframe Snap muncul.
+    Log    Verifikasi 1 PASS: iframe Snap muncul.
 
     # Switch ke dalam iframe agar bisa akses kontennya
     Select Frame    ${SNAP_MODAL}
@@ -69,25 +69,19 @@ Verify Midtrans Payment Page Is Visible
     Wait Until Element Is Visible    ${SNAP_ORDER_HEADER}
     ...    timeout=${LONG_WAIT}
     ...    error= Order header tidak ditemukan!
-    Log    Verifikasi 2 LULUS: Order header tampil.
+    Log    Verifikasi 2 PASS: Order header tampil.
 
     # Verifikasi 3: Daftar metode pembayaran di dalam iframe
     Wait Until Element Is Visible    ${SNAP_PAYMENT_LIST}
     ...    timeout=${LONG_WAIT}
     ...    error= Daftar metode pembayaran tidak muncul!
-    Log    Verifikasi 3 LULUS: Daftar metode pembayaran tersedia.
+    Log    Verifikasi 3 PASS: Daftar metode pembayaran tersedia.
 
     # Kembali ke frame utama
     Unselect Frame
 
     Take Screenshot    05_halaman_pembayaran_snap
-    Log    SUKSES: Popup Snap Midtrans berhasil terverifikasi!
-
-Clear Required Fields
-    [Documentation]    Mengosongkan field Name.
-    Click Element    ${INPUT_NAME}
-    Press Keys       ${INPUT_NAME}     CTRL+a    DELETE
-    Take Screenshot        TC-006_fields_cleared
+    Log    PASS: Popup Snap Midtrans berhasil terverifikasi!
 
 Verify Checkout Error Message
     [Documentation]    Memverifikasi pesan error muncul saat field wajib kosong.
